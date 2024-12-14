@@ -1,0 +1,10 @@
+OTP_PROGRAM.d OTP_PROGRAM.o: .././OTP_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././GPIO_INTERFACE.h .././OTP_INTERFACE.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././GPIO_INTERFACE.h:
+
+.././OTP_INTERFACE.h:

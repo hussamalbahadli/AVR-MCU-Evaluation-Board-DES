@@ -1,0 +1,15 @@
+SPI_PROGRAM.d SPI_PROGRAM.o: .././SPI_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././SPI_INTERFACE.h .././SPI_CONFIG.h \
+ .././SPI_PRIVATE.h .././GPIO_INTERFACE.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././SPI_INTERFACE.h:
+
+.././SPI_CONFIG.h:
+
+.././SPI_PRIVATE.h:
+
+.././GPIO_INTERFACE.h:

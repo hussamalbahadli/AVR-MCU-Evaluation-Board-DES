@@ -1,0 +1,10 @@
+GIE_PROGRAM.d GIE_PROGRAM.o: .././GIE_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././GIE_INTERFACE.h .././GIE_PRIVATE.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././GIE_INTERFACE.h:
+
+.././GIE_PRIVATE.h:

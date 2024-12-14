@@ -1,0 +1,13 @@
+TIMER_PROGRAM.d TIMER_PROGRAM.o: .././TIMER_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././TIMER_INTERFACE.h .././TIMER_PRIVATE.h \
+ .././TIMER_CONFIG.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././TIMER_INTERFACE.h:
+
+.././TIMER_PRIVATE.h:
+
+.././TIMER_CONFIG.h:

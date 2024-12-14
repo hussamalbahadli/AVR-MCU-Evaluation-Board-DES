@@ -1,0 +1,10 @@
+GPIO_PROGRAM.d GPIO_PROGRAM.o: .././GPIO_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././GPIO_INTERFACE.h .././GPIO_PRIVATE.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././GPIO_INTERFACE.h:
+
+.././GPIO_PRIVATE.h:

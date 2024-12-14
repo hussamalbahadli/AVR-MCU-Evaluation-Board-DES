@@ -1,0 +1,15 @@
+LM35_PROGRAM.d LM35_PROGRAM.o: .././LM35_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././GPIO_INTERFACE.h .././ADC_INTERFACE.h \
+ .././LM35_INTERFACE.h .././LM35_PRIVATE.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././GPIO_INTERFACE.h:
+
+.././ADC_INTERFACE.h:
+
+.././LM35_INTERFACE.h:
+
+.././LM35_PRIVATE.h:

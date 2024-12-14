@@ -1,0 +1,1587 @@
+
+EEPROM.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000a22  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000024  00800060  00000a22  00000a96  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .comment      00000030  00000000  00000000  00000aba  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000aec  2**2
+                  CONTENTS, READONLY
+  4 .debug_aranges 00000188  00000000  00000000  00000b28  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_info   00001a3a  00000000  00000000  00000cb0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 00000b1e  00000000  00000000  000026ea  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   0000124d  00000000  00000000  00003208  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_frame  00000350  00000000  00000000  00004458  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_str    000008f4  00000000  00000000  000047a8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_loc    00001b19  00000000  00000000  0000509c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_ranges 00000138  00000000  00000000  00006bb5  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+   8:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+   c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  10:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  14:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  18:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  1c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  20:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  24:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  28:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  2c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  30:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  34:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  38:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  3c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  40:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  44:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  48:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  4c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  50:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	e2 e2       	ldi	r30, 0x22	; 34
+  68:	fa e0       	ldi	r31, 0x0A	; 10
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	a4 38       	cpi	r26, 0x84	; 132
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+  76:	0e 94 b0 03 	call	0x760	; 0x760 <main>
+  7a:	0c 94 0f 05 	jmp	0xa1e	; 0xa1e <_exit>
+
+0000007e <__bad_interrupt>:
+  7e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000082 <CLCD_voidSendFallingEdge>:
+
+		CLCD_voidSendData( LOC_u8Iterator );
+
+	}
+
+}
+  82:	41 e0       	ldi	r20, 0x01	; 1
+  84:	63 e0       	ldi	r22, 0x03	; 3
+  86:	81 e0       	ldi	r24, 0x01	; 1
+  88:	0e 94 f8 02 	call	0x5f0	; 0x5f0 <DIO_enumSetPinValue>
+  8c:	8f ec       	ldi	r24, 0xCF	; 207
+  8e:	97 e0       	ldi	r25, 0x07	; 7
+  90:	01 97       	sbiw	r24, 0x01	; 1
+  92:	f1 f7       	brne	.-4      	; 0x90 <CLCD_voidSendFallingEdge+0xe>
+  94:	00 c0       	rjmp	.+0      	; 0x96 <CLCD_voidSendFallingEdge+0x14>
+  96:	00 00       	nop
+  98:	40 e0       	ldi	r20, 0x00	; 0
+  9a:	63 e0       	ldi	r22, 0x03	; 3
+  9c:	81 e0       	ldi	r24, 0x01	; 1
+  9e:	0e 94 f8 02 	call	0x5f0	; 0x5f0 <DIO_enumSetPinValue>
+  a2:	8f ec       	ldi	r24, 0xCF	; 207
+  a4:	97 e0       	ldi	r25, 0x07	; 7
+  a6:	01 97       	sbiw	r24, 0x01	; 1
+  a8:	f1 f7       	brne	.-4      	; 0xa6 <CLCD_voidSendFallingEdge+0x24>
+  aa:	00 c0       	rjmp	.+0      	; 0xac <CLCD_voidSendFallingEdge+0x2a>
+  ac:	00 00       	nop
+  ae:	08 95       	ret
+
+000000b0 <CLCD_voidSendData>:
+  b0:	cf 93       	push	r28
+  b2:	c8 2f       	mov	r28, r24
+  b4:	41 e0       	ldi	r20, 0x01	; 1
+  b6:	61 e0       	ldi	r22, 0x01	; 1
+  b8:	81 e0       	ldi	r24, 0x01	; 1
+  ba:	0e 94 f8 02 	call	0x5f0	; 0x5f0 <DIO_enumSetPinValue>
+  be:	40 e0       	ldi	r20, 0x00	; 0
+  c0:	62 e0       	ldi	r22, 0x02	; 2
+  c2:	81 e0       	ldi	r24, 0x01	; 1
+  c4:	0e 94 f8 02 	call	0x5f0	; 0x5f0 <DIO_enumSetPinValue>
+  c8:	6c 2f       	mov	r22, r28
+  ca:	62 95       	swap	r22
+  cc:	6f 70       	andi	r22, 0x0F	; 15
+  ce:	80 e0       	ldi	r24, 0x00	; 0
+  d0:	0e 94 80 03 	call	0x700	; 0x700 <DIO_voidWriteHighNibbles>
+  d4:	0e 94 41 00 	call	0x82	; 0x82 <CLCD_voidSendFallingEdge>
+  d8:	6c 2f       	mov	r22, r28
+  da:	80 e0       	ldi	r24, 0x00	; 0
+  dc:	0e 94 80 03 	call	0x700	; 0x700 <DIO_voidWriteHighNibbles>
+  e0:	0e 94 41 00 	call	0x82	; 0x82 <CLCD_voidSendFallingEdge>
+  e4:	8f ec       	ldi	r24, 0xCF	; 207
+  e6:	97 e0       	ldi	r25, 0x07	; 7
+  e8:	01 97       	sbiw	r24, 0x01	; 1
+  ea:	f1 f7       	brne	.-4      	; 0xe8 <CLCD_voidSendData+0x38>
+  ec:	00 c0       	rjmp	.+0      	; 0xee <CLCD_voidSendData+0x3e>
+  ee:	00 00       	nop
+  f0:	cf 91       	pop	r28
+  f2:	08 95       	ret
+
+000000f4 <CLCD_voidSendCommand>:
+  f4:	cf 93       	push	r28
+  f6:	c8 2f       	mov	r28, r24
+  f8:	40 e0       	ldi	r20, 0x00	; 0
+  fa:	61 e0       	ldi	r22, 0x01	; 1
+  fc:	81 e0       	ldi	r24, 0x01	; 1
+  fe:	0e 94 f8 02 	call	0x5f0	; 0x5f0 <DIO_enumSetPinValue>
+ 102:	40 e0       	ldi	r20, 0x00	; 0
+ 104:	62 e0       	ldi	r22, 0x02	; 2
+ 106:	81 e0       	ldi	r24, 0x01	; 1
+ 108:	0e 94 f8 02 	call	0x5f0	; 0x5f0 <DIO_enumSetPinValue>
+ 10c:	6c 2f       	mov	r22, r28
+ 10e:	62 95       	swap	r22
+ 110:	6f 70       	andi	r22, 0x0F	; 15
+ 112:	80 e0       	ldi	r24, 0x00	; 0
+ 114:	0e 94 80 03 	call	0x700	; 0x700 <DIO_voidWriteHighNibbles>
+ 118:	0e 94 41 00 	call	0x82	; 0x82 <CLCD_voidSendFallingEdge>
+ 11c:	6c 2f       	mov	r22, r28
+ 11e:	80 e0       	ldi	r24, 0x00	; 0
+ 120:	0e 94 80 03 	call	0x700	; 0x700 <DIO_voidWriteHighNibbles>
+ 124:	0e 94 41 00 	call	0x82	; 0x82 <CLCD_voidSendFallingEdge>
+ 128:	8f ec       	ldi	r24, 0xCF	; 207
+ 12a:	97 e0       	ldi	r25, 0x07	; 7
+ 12c:	01 97       	sbiw	r24, 0x01	; 1
+ 12e:	f1 f7       	brne	.-4      	; 0x12c <CLCD_voidSendCommand+0x38>
+ 130:	00 c0       	rjmp	.+0      	; 0x132 <CLCD_voidSendCommand+0x3e>
+ 132:	00 00       	nop
+ 134:	cf 91       	pop	r28
+ 136:	08 95       	ret
+
+00000138 <CLCD_voidSendString>:
+ 138:	0f 93       	push	r16
+ 13a:	1f 93       	push	r17
+ 13c:	cf 93       	push	r28
+ 13e:	fc 01       	movw	r30, r24
+ 140:	80 81       	ld	r24, Z
+ 142:	88 23       	and	r24, r24
+ 144:	59 f0       	breq	.+22     	; 0x15c <CLCD_voidSendString+0x24>
+ 146:	8f 01       	movw	r16, r30
+ 148:	c0 e0       	ldi	r28, 0x00	; 0
+ 14a:	0e 94 58 00 	call	0xb0	; 0xb0 <CLCD_voidSendData>
+ 14e:	cf 5f       	subi	r28, 0xFF	; 255
+ 150:	f8 01       	movw	r30, r16
+ 152:	ec 0f       	add	r30, r28
+ 154:	f1 1d       	adc	r31, r1
+ 156:	80 81       	ld	r24, Z
+ 158:	81 11       	cpse	r24, r1
+ 15a:	f7 cf       	rjmp	.-18     	; 0x14a <CLCD_voidSendString+0x12>
+ 15c:	cf 91       	pop	r28
+ 15e:	1f 91       	pop	r17
+ 160:	0f 91       	pop	r16
+ 162:	08 95       	ret
+
+00000164 <CLCD_voidSendNumber>:
+ 164:	2f 92       	push	r2
+ 166:	3f 92       	push	r3
+ 168:	4f 92       	push	r4
+ 16a:	5f 92       	push	r5
+ 16c:	6f 92       	push	r6
+ 16e:	7f 92       	push	r7
+ 170:	8f 92       	push	r8
+ 172:	9f 92       	push	r9
+ 174:	af 92       	push	r10
+ 176:	bf 92       	push	r11
+ 178:	cf 92       	push	r12
+ 17a:	df 92       	push	r13
+ 17c:	ef 92       	push	r14
+ 17e:	ff 92       	push	r15
+ 180:	0f 93       	push	r16
+ 182:	1f 93       	push	r17
+ 184:	cf 93       	push	r28
+ 186:	df 93       	push	r29
+ 188:	cd b7       	in	r28, 0x3d	; 61
+ 18a:	de b7       	in	r29, 0x3e	; 62
+ 18c:	28 97       	sbiw	r28, 0x08	; 8
+ 18e:	0f b6       	in	r0, 0x3f	; 63
+ 190:	f8 94       	cli
+ 192:	de bf       	out	0x3e, r29	; 62
+ 194:	0f be       	out	0x3f, r0	; 63
+ 196:	cd bf       	out	0x3d, r28	; 61
+ 198:	29 83       	std	Y+1, r18	; 0x01
+ 19a:	3a 83       	std	Y+2, r19	; 0x02
+ 19c:	4b 83       	std	Y+3, r20	; 0x03
+ 19e:	5c 83       	std	Y+4, r21	; 0x04
+ 1a0:	6d 83       	std	Y+5, r22	; 0x05
+ 1a2:	7e 83       	std	Y+6, r23	; 0x06
+ 1a4:	38 2e       	mov	r3, r24
+ 1a6:	29 2e       	mov	r2, r25
+ 1a8:	a0 e0       	ldi	r26, 0x00	; 0
+ 1aa:	0e 94 03 05 	call	0xa06	; 0xa06 <__cmpdi2_s8>
+ 1ae:	21 f4       	brne	.+8      	; 0x1b8 <CLCD_voidSendNumber+0x54>
+ 1b0:	80 e3       	ldi	r24, 0x30	; 48
+ 1b2:	0e 94 58 00 	call	0xb0	; 0xb0 <CLCD_voidSendData>
+ 1b6:	bd c0       	rjmp	.+378    	; 0x332 <CLCD_voidSendNumber+0x1ce>
+ 1b8:	44 24       	eor	r4, r4
+ 1ba:	43 94       	inc	r4
+ 1bc:	51 2c       	mov	r5, r1
+ 1be:	61 2c       	mov	r6, r1
+ 1c0:	71 2c       	mov	r7, r1
+ 1c2:	81 2c       	mov	r8, r1
+ 1c4:	91 2c       	mov	r9, r1
+ 1c6:	18 86       	std	Y+8, r1	; 0x08
+ 1c8:	1f 82       	std	Y+7, r1	; 0x07
+ 1ca:	24 2d       	mov	r18, r4
+ 1cc:	35 2d       	mov	r19, r5
+ 1ce:	46 2d       	mov	r20, r6
+ 1d0:	57 2d       	mov	r21, r7
+ 1d2:	68 2d       	mov	r22, r8
+ 1d4:	79 2d       	mov	r23, r9
+ 1d6:	88 85       	ldd	r24, Y+8	; 0x08
+ 1d8:	9f 81       	ldd	r25, Y+7	; 0x07
+ 1da:	01 e0       	ldi	r16, 0x01	; 1
+ 1dc:	0e 94 e1 04 	call	0x9c2	; 0x9c2 <__ashldi3>
+ 1e0:	82 2e       	mov	r8, r18
+ 1e2:	93 2e       	mov	r9, r19
+ 1e4:	48 87       	std	Y+8, r20	; 0x08
+ 1e6:	5f 83       	std	Y+7, r21	; 0x07
+ 1e8:	b6 2f       	mov	r27, r22
+ 1ea:	a7 2f       	mov	r26, r23
+ 1ec:	f8 2f       	mov	r31, r24
+ 1ee:	e9 2f       	mov	r30, r25
+ 1f0:	02 e0       	ldi	r16, 0x02	; 2
+ 1f2:	0e 94 e1 04 	call	0x9c2	; 0x9c2 <__ashldi3>
+ 1f6:	a2 2e       	mov	r10, r18
+ 1f8:	b3 2e       	mov	r11, r19
+ 1fa:	c4 2e       	mov	r12, r20
+ 1fc:	d5 2e       	mov	r13, r21
+ 1fe:	e6 2e       	mov	r14, r22
+ 200:	f7 2e       	mov	r15, r23
+ 202:	08 2f       	mov	r16, r24
+ 204:	19 2f       	mov	r17, r25
+ 206:	28 2d       	mov	r18, r8
+ 208:	39 2d       	mov	r19, r9
+ 20a:	48 85       	ldd	r20, Y+8	; 0x08
+ 20c:	5f 81       	ldd	r21, Y+7	; 0x07
+ 20e:	6b 2f       	mov	r22, r27
+ 210:	7a 2f       	mov	r23, r26
+ 212:	8f 2f       	mov	r24, r31
+ 214:	9e 2f       	mov	r25, r30
+ 216:	0e 94 fa 04 	call	0x9f4	; 0x9f4 <__adddi3>
+ 21a:	28 87       	std	Y+8, r18	; 0x08
+ 21c:	3f 83       	std	Y+7, r19	; 0x07
+ 21e:	94 2e       	mov	r9, r20
+ 220:	85 2e       	mov	r8, r21
+ 222:	76 2e       	mov	r7, r22
+ 224:	67 2e       	mov	r6, r23
+ 226:	58 2e       	mov	r5, r24
+ 228:	49 2e       	mov	r4, r25
+ 22a:	0f 2e       	mov	r0, r31
+ 22c:	fa e0       	ldi	r31, 0x0A	; 10
+ 22e:	af 2e       	mov	r10, r31
+ 230:	f0 2d       	mov	r31, r0
+ 232:	b1 2c       	mov	r11, r1
+ 234:	c1 2c       	mov	r12, r1
+ 236:	d1 2c       	mov	r13, r1
+ 238:	e1 2c       	mov	r14, r1
+ 23a:	f1 2c       	mov	r15, r1
+ 23c:	00 e0       	ldi	r16, 0x00	; 0
+ 23e:	10 e0       	ldi	r17, 0x00	; 0
+ 240:	29 81       	ldd	r18, Y+1	; 0x01
+ 242:	3a 81       	ldd	r19, Y+2	; 0x02
+ 244:	4b 81       	ldd	r20, Y+3	; 0x03
+ 246:	5c 81       	ldd	r21, Y+4	; 0x04
+ 248:	6d 81       	ldd	r22, Y+5	; 0x05
+ 24a:	7e 81       	ldd	r23, Y+6	; 0x06
+ 24c:	83 2d       	mov	r24, r3
+ 24e:	92 2d       	mov	r25, r2
+ 250:	0e 94 82 04 	call	0x904	; 0x904 <__umoddi3>
+ 254:	a8 84       	ldd	r10, Y+8	; 0x08
+ 256:	bf 80       	ldd	r11, Y+7	; 0x07
+ 258:	c9 2c       	mov	r12, r9
+ 25a:	d8 2c       	mov	r13, r8
+ 25c:	e7 2c       	mov	r14, r7
+ 25e:	f6 2c       	mov	r15, r6
+ 260:	05 2d       	mov	r16, r5
+ 262:	14 2d       	mov	r17, r4
+ 264:	0e 94 fa 04 	call	0x9f4	; 0x9f4 <__adddi3>
+ 268:	42 2e       	mov	r4, r18
+ 26a:	53 2e       	mov	r5, r19
+ 26c:	64 2e       	mov	r6, r20
+ 26e:	75 2e       	mov	r7, r21
+ 270:	86 2e       	mov	r8, r22
+ 272:	97 2e       	mov	r9, r23
+ 274:	88 87       	std	Y+8, r24	; 0x08
+ 276:	9f 83       	std	Y+7, r25	; 0x07
+ 278:	0f 2e       	mov	r0, r31
+ 27a:	fa e0       	ldi	r31, 0x0A	; 10
+ 27c:	af 2e       	mov	r10, r31
+ 27e:	f0 2d       	mov	r31, r0
+ 280:	b1 2c       	mov	r11, r1
+ 282:	c1 2c       	mov	r12, r1
+ 284:	d1 2c       	mov	r13, r1
+ 286:	e1 2c       	mov	r14, r1
+ 288:	f1 2c       	mov	r15, r1
+ 28a:	00 e0       	ldi	r16, 0x00	; 0
+ 28c:	10 e0       	ldi	r17, 0x00	; 0
+ 28e:	29 81       	ldd	r18, Y+1	; 0x01
+ 290:	3a 81       	ldd	r19, Y+2	; 0x02
+ 292:	4b 81       	ldd	r20, Y+3	; 0x03
+ 294:	5c 81       	ldd	r21, Y+4	; 0x04
+ 296:	6d 81       	ldd	r22, Y+5	; 0x05
+ 298:	7e 81       	ldd	r23, Y+6	; 0x06
+ 29a:	83 2d       	mov	r24, r3
+ 29c:	92 2d       	mov	r25, r2
+ 29e:	0e 94 84 04 	call	0x908	; 0x908 <__udivdi3>
+ 2a2:	29 83       	std	Y+1, r18	; 0x01
+ 2a4:	3a 83       	std	Y+2, r19	; 0x02
+ 2a6:	4b 83       	std	Y+3, r20	; 0x03
+ 2a8:	5c 83       	std	Y+4, r21	; 0x04
+ 2aa:	6d 83       	std	Y+5, r22	; 0x05
+ 2ac:	7e 83       	std	Y+6, r23	; 0x06
+ 2ae:	38 2e       	mov	r3, r24
+ 2b0:	29 2e       	mov	r2, r25
+ 2b2:	a0 e0       	ldi	r26, 0x00	; 0
+ 2b4:	0e 94 03 05 	call	0xa06	; 0xa06 <__cmpdi2_s8>
+ 2b8:	09 f0       	breq	.+2      	; 0x2bc <CLCD_voidSendNumber+0x158>
+ 2ba:	87 cf       	rjmp	.-242    	; 0x1ca <CLCD_voidSendNumber+0x66>
+ 2bc:	24 2d       	mov	r18, r4
+ 2be:	35 2d       	mov	r19, r5
+ 2c0:	46 2d       	mov	r20, r6
+ 2c2:	57 2d       	mov	r21, r7
+ 2c4:	68 2d       	mov	r22, r8
+ 2c6:	79 2d       	mov	r23, r9
+ 2c8:	88 85       	ldd	r24, Y+8	; 0x08
+ 2ca:	9f 81       	ldd	r25, Y+7	; 0x07
+ 2cc:	a1 e0       	ldi	r26, 0x01	; 1
+ 2ce:	0e 94 03 05 	call	0xa06	; 0xa06 <__cmpdi2_s8>
+ 2d2:	79 f1       	breq	.+94     	; 0x332 <CLCD_voidSendNumber+0x1ce>
+ 2d4:	0f 2e       	mov	r0, r31
+ 2d6:	fa e0       	ldi	r31, 0x0A	; 10
+ 2d8:	af 2e       	mov	r10, r31
+ 2da:	f0 2d       	mov	r31, r0
+ 2dc:	b1 2c       	mov	r11, r1
+ 2de:	c1 2c       	mov	r12, r1
+ 2e0:	d1 2c       	mov	r13, r1
+ 2e2:	e1 2c       	mov	r14, r1
+ 2e4:	f1 2c       	mov	r15, r1
+ 2e6:	00 e0       	ldi	r16, 0x00	; 0
+ 2e8:	10 e0       	ldi	r17, 0x00	; 0
+ 2ea:	24 2d       	mov	r18, r4
+ 2ec:	35 2d       	mov	r19, r5
+ 2ee:	46 2d       	mov	r20, r6
+ 2f0:	57 2d       	mov	r21, r7
+ 2f2:	68 2d       	mov	r22, r8
+ 2f4:	79 2d       	mov	r23, r9
+ 2f6:	88 85       	ldd	r24, Y+8	; 0x08
+ 2f8:	9f 81       	ldd	r25, Y+7	; 0x07
+ 2fa:	0e 94 82 04 	call	0x904	; 0x904 <__umoddi3>
+ 2fe:	80 e3       	ldi	r24, 0x30	; 48
+ 300:	82 0f       	add	r24, r18
+ 302:	0e 94 58 00 	call	0xb0	; 0xb0 <CLCD_voidSendData>
+ 306:	24 2d       	mov	r18, r4
+ 308:	35 2d       	mov	r19, r5
+ 30a:	46 2d       	mov	r20, r6
+ 30c:	57 2d       	mov	r21, r7
+ 30e:	68 2d       	mov	r22, r8
+ 310:	79 2d       	mov	r23, r9
+ 312:	88 85       	ldd	r24, Y+8	; 0x08
+ 314:	9f 81       	ldd	r25, Y+7	; 0x07
+ 316:	0e 94 84 04 	call	0x908	; 0x908 <__udivdi3>
+ 31a:	42 2e       	mov	r4, r18
+ 31c:	53 2e       	mov	r5, r19
+ 31e:	64 2e       	mov	r6, r20
+ 320:	75 2e       	mov	r7, r21
+ 322:	86 2e       	mov	r8, r22
+ 324:	97 2e       	mov	r9, r23
+ 326:	88 87       	std	Y+8, r24	; 0x08
+ 328:	9f 83       	std	Y+7, r25	; 0x07
+ 32a:	a1 e0       	ldi	r26, 0x01	; 1
+ 32c:	0e 94 03 05 	call	0xa06	; 0xa06 <__cmpdi2_s8>
+ 330:	89 f6       	brne	.-94     	; 0x2d4 <CLCD_voidSendNumber+0x170>
+ 332:	28 96       	adiw	r28, 0x08	; 8
+ 334:	0f b6       	in	r0, 0x3f	; 63
+ 336:	f8 94       	cli
+ 338:	de bf       	out	0x3e, r29	; 62
+ 33a:	0f be       	out	0x3f, r0	; 63
+ 33c:	cd bf       	out	0x3d, r28	; 61
+ 33e:	df 91       	pop	r29
+ 340:	cf 91       	pop	r28
+ 342:	1f 91       	pop	r17
+ 344:	0f 91       	pop	r16
+ 346:	ff 90       	pop	r15
+ 348:	ef 90       	pop	r14
+ 34a:	df 90       	pop	r13
+ 34c:	cf 90       	pop	r12
+ 34e:	bf 90       	pop	r11
+ 350:	af 90       	pop	r10
+ 352:	9f 90       	pop	r9
+ 354:	8f 90       	pop	r8
+ 356:	7f 90       	pop	r7
+ 358:	6f 90       	pop	r6
+ 35a:	5f 90       	pop	r5
+ 35c:	4f 90       	pop	r4
+ 35e:	3f 90       	pop	r3
+ 360:	2f 90       	pop	r2
+ 362:	08 95       	ret
+
+00000364 <CLCD_voidSetPosition>:
+ 364:	9f ef       	ldi	r25, 0xFF	; 255
+ 366:	98 0f       	add	r25, r24
+ 368:	92 30       	cpi	r25, 0x02	; 2
+ 36a:	70 f4       	brcc	.+28     	; 0x388 <CLCD_voidSetPosition+0x24>
+ 36c:	9f ef       	ldi	r25, 0xFF	; 255
+ 36e:	96 0f       	add	r25, r22
+ 370:	90 31       	cpi	r25, 0x10	; 16
+ 372:	60 f4       	brcc	.+24     	; 0x38c <CLCD_voidSetPosition+0x28>
+ 374:	81 30       	cpi	r24, 0x01	; 1
+ 376:	19 f4       	brne	.+6      	; 0x37e <CLCD_voidSetPosition+0x1a>
+ 378:	2f e7       	ldi	r18, 0x7F	; 127
+ 37a:	26 0f       	add	r18, r22
+ 37c:	08 c0       	rjmp	.+16     	; 0x38e <CLCD_voidSetPosition+0x2a>
+ 37e:	82 30       	cpi	r24, 0x02	; 2
+ 380:	31 f4       	brne	.+12     	; 0x38e <CLCD_voidSetPosition+0x2a>
+ 382:	2f eb       	ldi	r18, 0xBF	; 191
+ 384:	26 0f       	add	r18, r22
+ 386:	03 c0       	rjmp	.+6      	; 0x38e <CLCD_voidSetPosition+0x2a>
+ 388:	20 e8       	ldi	r18, 0x80	; 128
+ 38a:	01 c0       	rjmp	.+2      	; 0x38e <CLCD_voidSetPosition+0x2a>
+ 38c:	20 e8       	ldi	r18, 0x80	; 128
+ 38e:	82 2f       	mov	r24, r18
+ 390:	0e 94 7a 00 	call	0xf4	; 0xf4 <CLCD_voidSendCommand>
+ 394:	8f ec       	ldi	r24, 0xCF	; 207
+ 396:	97 e0       	ldi	r25, 0x07	; 7
+ 398:	01 97       	sbiw	r24, 0x01	; 1
+ 39a:	f1 f7       	brne	.-4      	; 0x398 <CLCD_voidSetPosition+0x34>
+ 39c:	00 c0       	rjmp	.+0      	; 0x39e <CLCD_voidSetPosition+0x3a>
+ 39e:	00 00       	nop
+ 3a0:	08 95       	ret
+
+000003a2 <CLCD_voidClearScreen>:
+* Parameters : nothing
+* return : nothing
+*/
+void CLCD_voidClearScreen(void)
+{
+	CLCD_voidSendCommand(lcd_Clear);
+ 3a2:	81 e0       	ldi	r24, 0x01	; 1
+ 3a4:	0e 94 7a 00 	call	0xf4	; 0xf4 <CLCD_voidSendCommand>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 3a8:	8f e1       	ldi	r24, 0x1F	; 31
+ 3aa:	9e e4       	ldi	r25, 0x4E	; 78
+ 3ac:	01 97       	sbiw	r24, 0x01	; 1
+ 3ae:	f1 f7       	brne	.-4      	; 0x3ac <CLCD_voidClearScreen+0xa>
+ 3b0:	00 c0       	rjmp	.+0      	; 0x3b2 <CLCD_voidClearScreen+0x10>
+ 3b2:	00 00       	nop
+ 3b4:	08 95       	ret
+
+000003b6 <CLCD_voidInit>:
+ 3b6:	2f e7       	ldi	r18, 0x7F	; 127
+ 3b8:	88 e3       	ldi	r24, 0x38	; 56
+ 3ba:	91 e0       	ldi	r25, 0x01	; 1
+ 3bc:	21 50       	subi	r18, 0x01	; 1
+ 3be:	80 40       	sbci	r24, 0x00	; 0
+ 3c0:	90 40       	sbci	r25, 0x00	; 0
+ 3c2:	e1 f7       	brne	.-8      	; 0x3bc <CLCD_voidInit+0x6>
+ 3c4:	00 c0       	rjmp	.+0      	; 0x3c6 <CLCD_voidInit+0x10>
+ 3c6:	00 00       	nop
+
+	#elif   CLCD_MODE == 4
+
+	// 1- must wait more than 30 ms before any action (VDD rises to 4.5 v)
+	_delay_ms(50);
+	DIO_enumSetPinDirection      (CLCD_DATA_PORT,DIO_PIN4,DIO_PIN_OUTPUT);
+ 3c8:	41 e0       	ldi	r20, 0x01	; 1
+ 3ca:	64 e0       	ldi	r22, 0x04	; 4
+ 3cc:	80 e0       	ldi	r24, 0x00	; 0
+ 3ce:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+	DIO_enumSetPinDirection      (CLCD_DATA_PORT,DIO_PIN5,DIO_PIN_OUTPUT);
+ 3d2:	41 e0       	ldi	r20, 0x01	; 1
+ 3d4:	65 e0       	ldi	r22, 0x05	; 5
+ 3d6:	80 e0       	ldi	r24, 0x00	; 0
+ 3d8:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+	DIO_enumSetPinDirection      (CLCD_DATA_PORT,DIO_PIN6,DIO_PIN_OUTPUT);
+ 3dc:	41 e0       	ldi	r20, 0x01	; 1
+ 3de:	66 e0       	ldi	r22, 0x06	; 6
+ 3e0:	80 e0       	ldi	r24, 0x00	; 0
+ 3e2:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+	DIO_enumSetPinDirection      (CLCD_DATA_PORT,DIO_PIN7,DIO_PIN_OUTPUT);
+ 3e6:	41 e0       	ldi	r20, 0x01	; 1
+ 3e8:	67 e0       	ldi	r22, 0x07	; 7
+ 3ea:	80 e0       	ldi	r24, 0x00	; 0
+ 3ec:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+	DIO_enumSetPinDirection  ( CLCD_CONTROL_PORT , CLCD_RS , DIO_PIN_OUTPUT  );
+ 3f0:	41 e0       	ldi	r20, 0x01	; 1
+ 3f2:	61 e0       	ldi	r22, 0x01	; 1
+ 3f4:	81 e0       	ldi	r24, 0x01	; 1
+ 3f6:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+	DIO_enumSetPinDirection  ( CLCD_CONTROL_PORT , CLCD_RW , DIO_PIN_OUTPUT  );
+ 3fa:	41 e0       	ldi	r20, 0x01	; 1
+ 3fc:	62 e0       	ldi	r22, 0x02	; 2
+ 3fe:	81 e0       	ldi	r24, 0x01	; 1
+ 400:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+	DIO_enumSetPinDirection  ( CLCD_CONTROL_PORT , CLCD_EN , DIO_PIN_OUTPUT  );
+ 404:	41 e0       	ldi	r20, 0x01	; 1
+ 406:	63 e0       	ldi	r22, 0x03	; 3
+ 408:	81 e0       	ldi	r24, 0x01	; 1
+ 40a:	0e 94 70 02 	call	0x4e0	; 0x4e0 <DIO_enumSetPinDirection>
+
+
+
+	/*return home*/
+	CLCD_voidSendCommand( lcd_Home );
+ 40e:	82 e0       	ldi	r24, 0x02	; 2
+ 410:	0e 94 7a 00 	call	0xf4	; 0xf4 <CLCD_voidSendCommand>
+ 414:	8f e5       	ldi	r24, 0x5F	; 95
+ 416:	9a ee       	ldi	r25, 0xEA	; 234
+ 418:	01 97       	sbiw	r24, 0x01	; 1
+ 41a:	f1 f7       	brne	.-4      	; 0x418 <__LOCK_REGION_LENGTH__+0x18>
+ 41c:	00 c0       	rjmp	.+0      	; 0x41e <__LOCK_REGION_LENGTH__+0x1e>
+ 41e:	00 00       	nop
+	_delay_ms(30);
+
+	/*FUNCTION SET Command*/
+	CLCD_voidSendCommand( FOUR_BITS ); // 4 Bit Mode
+ 420:	88 e2       	ldi	r24, 0x28	; 40
+ 422:	0e 94 7a 00 	call	0xf4	; 0xf4 <CLCD_voidSendCommand>
+ 426:	8f ec       	ldi	r24, 0xCF	; 207
+ 428:	97 e0       	ldi	r25, 0x07	; 7
+ 42a:	01 97       	sbiw	r24, 0x01	; 1
+ 42c:	f1 f7       	brne	.-4      	; 0x42a <__LOCK_REGION_LENGTH__+0x2a>
+ 42e:	00 c0       	rjmp	.+0      	; 0x430 <__LOCK_REGION_LENGTH__+0x30>
+ 430:	00 00       	nop
+	_delay_ms(1);
+
+	/* DISPLAY & Cursor (ON / OFF) Control */
+	CLCD_voidSendCommand( lcd_DisplayOn_CursorOff );
+ 432:	8c e0       	ldi	r24, 0x0C	; 12
+ 434:	0e 94 7a 00 	call	0xf4	; 0xf4 <CLCD_voidSendCommand>
+ 438:	8f ec       	ldi	r24, 0xCF	; 207
+ 43a:	97 e0       	ldi	r25, 0x07	; 7
+ 43c:	01 97       	sbiw	r24, 0x01	; 1
+ 43e:	f1 f7       	brne	.-4      	; 0x43c <__LOCK_REGION_LENGTH__+0x3c>
+ 440:	00 c0       	rjmp	.+0      	; 0x442 <__LOCK_REGION_LENGTH__+0x42>
+ 442:	00 00       	nop
+	_delay_ms(1);
+
+	/* DISPLAY CLEAR */
+	CLCD_voidClearScreen();
+ 444:	0e 94 d1 01 	call	0x3a2	; 0x3a2 <CLCD_voidClearScreen>
+
+	/* ENTRY MODE  Set*/
+	CLCD_voidSendCommand( lcd_EntryMode );
+ 448:	86 e0       	ldi	r24, 0x06	; 6
+ 44a:	0e 94 7a 00 	call	0xf4	; 0xf4 <CLCD_voidSendCommand>
+ 44e:	8f ec       	ldi	r24, 0xCF	; 207
+ 450:	97 e0       	ldi	r25, 0x07	; 7
+ 452:	01 97       	sbiw	r24, 0x01	; 1
+ 454:	f1 f7       	brne	.-4      	; 0x452 <__LOCK_REGION_LENGTH__+0x52>
+ 456:	00 c0       	rjmp	.+0      	; 0x458 <__LOCK_REGION_LENGTH__+0x58>
+ 458:	00 00       	nop
+ 45a:	08 95       	ret
+
+0000045c <EEPROM_voidSendDataByte>:
+
+
+//----------------------------------------------------------------------------------------------------------------------------------------------------
+
+void EEPROM_voidSendDataByte(u16 Copy_u16LocationAddress, u8 Copy_u8DataByte)
+{
+ 45c:	1f 93       	push	r17
+ 45e:	cf 93       	push	r28
+ 460:	df 93       	push	r29
+ 462:	d8 2f       	mov	r29, r24
+ 464:	19 2f       	mov	r17, r25
+ 466:	c6 2f       	mov	r28, r22
+	/*if 24C02 :
+	 * 	Local_u8AddressPacket = EEPROM_FIXED_ADDRESS | A2_CONNECTION <<2 | A1_CONNECTION <<1 | A0_CONNECTION;
+	 */
+
+	/*Send start condition*/
+	TWI_SendStartCondition();
+ 468:	0e 94 12 04 	call	0x824	; 0x824 <TWI_SendStartCondition>
+
+	/*Send the address packet*/
+	TWI_SendSlaveAddressWithWrite(Local_u8AddressPacket);
+ 46c:	81 2f       	mov	r24, r17
+ 46e:	80 65       	ori	r24, 0x50	; 80
+ 470:	0e 94 33 04 	call	0x866	; 0x866 <TWI_SendSlaveAddressWithWrite>
+
+	/*Send the rest 8bits of the location address*/
+	TWI_MasterWriteDataByte((u8)Copy_u16LocationAddress);
+ 474:	8d 2f       	mov	r24, r29
+ 476:	0e 94 5b 04 	call	0x8b6	; 0x8b6 <TWI_MasterWriteDataByte>
+
+	/*Send the data byte to the memory location*/
+	TWI_MasterWriteDataByte(Copy_u8DataByte);
+ 47a:	8c 2f       	mov	r24, r28
+ 47c:	0e 94 5b 04 	call	0x8b6	; 0x8b6 <TWI_MasterWriteDataByte>
+
+	/*Send stop condition*/
+	TWI_SendStopCondition();
+ 480:	0e 94 7b 04 	call	0x8f6	; 0x8f6 <TWI_SendStopCondition>
+ 484:	8f e1       	ldi	r24, 0x1F	; 31
+ 486:	9e e4       	ldi	r25, 0x4E	; 78
+ 488:	01 97       	sbiw	r24, 0x01	; 1
+ 48a:	f1 f7       	brne	.-4      	; 0x488 <EEPROM_voidSendDataByte+0x2c>
+ 48c:	00 c0       	rjmp	.+0      	; 0x48e <EEPROM_voidSendDataByte+0x32>
+ 48e:	00 00       	nop
+
+	/*Delay until the write cycle is finished*/
+	_delay_ms(10);
+}
+ 490:	df 91       	pop	r29
+ 492:	cf 91       	pop	r28
+ 494:	1f 91       	pop	r17
+ 496:	08 95       	ret
+
+00000498 <EEPROM_u8ReadDataByte>:
+
+u8 EEPROM_u8ReadDataByte(u16 Copy_u16LocationAddress)
+{
+ 498:	0f 93       	push	r16
+ 49a:	1f 93       	push	r17
+ 49c:	cf 93       	push	r28
+ 49e:	df 93       	push	r29
+ 4a0:	1f 92       	push	r1
+ 4a2:	cd b7       	in	r28, 0x3d	; 61
+ 4a4:	de b7       	in	r29, 0x3e	; 62
+ 4a6:	08 2f       	mov	r16, r24
+	u8 Local_u8AddressPacket, Local_u8Data;
+
+	Local_u8AddressPacket = EEPROM_FIXED_ADDRESS | (A2_CONNECTION <<2) | (u8)(Copy_u16LocationAddress >>8);
+ 4a8:	19 2f       	mov	r17, r25
+ 4aa:	10 65       	ori	r17, 0x50	; 80
+	/*if 24C02 :
+	 * 	Local_u8AddressPacket = EEPROM_FIXED_ADDRESS | A2_CONNECTION <<2 | A1_CONNECTION <<1 | A0_CONNECTION;
+	 */
+
+	/*Send start condition*/
+	TWI_SendStartCondition();
+ 4ac:	0e 94 12 04 	call	0x824	; 0x824 <TWI_SendStartCondition>
+
+	/*Send the address packet with write request*/
+	TWI_SendSlaveAddressWithWrite(Local_u8AddressPacket);
+ 4b0:	81 2f       	mov	r24, r17
+ 4b2:	0e 94 33 04 	call	0x866	; 0x866 <TWI_SendSlaveAddressWithWrite>
+
+	/*Send the rest 8bits of the location address*/
+	TWI_MasterWriteDataByte((u8)Copy_u16LocationAddress);
+ 4b6:	80 2f       	mov	r24, r16
+ 4b8:	0e 94 5b 04 	call	0x8b6	; 0x8b6 <TWI_MasterWriteDataByte>
+
+	/*Send repeated start to change write request into read request*/
+	TWI_SendRepeatedStart();
+ 4bc:	0e 94 22 04 	call	0x844	; 0x844 <TWI_SendRepeatedStart>
+
+	/*Send the address packet with read request*/
+	TWI_SendSlaveAddressWithRead(Local_u8AddressPacket);
+ 4c0:	81 2f       	mov	r24, r17
+ 4c2:	0e 94 47 04 	call	0x88e	; 0x88e <TWI_SendSlaveAddressWithRead>
+	
+	/*Get the data from memory*/
+	TWI_MasterReadDataByte(&Local_u8Data);
+ 4c6:	ce 01       	movw	r24, r28
+ 4c8:	01 96       	adiw	r24, 0x01	; 1
+ 4ca:	0e 94 6a 04 	call	0x8d4	; 0x8d4 <TWI_MasterReadDataByte>
+
+	/*send the stop condition*/
+	TWI_SendStopCondition();
+ 4ce:	0e 94 7b 04 	call	0x8f6	; 0x8f6 <TWI_SendStopCondition>
+
+	return Local_u8Data;
+}
+ 4d2:	89 81       	ldd	r24, Y+1	; 0x01
+ 4d4:	0f 90       	pop	r0
+ 4d6:	df 91       	pop	r29
+ 4d8:	cf 91       	pop	r28
+ 4da:	1f 91       	pop	r17
+ 4dc:	0f 91       	pop	r16
+ 4de:	08 95       	ret
+
+000004e0 <DIO_enumSetPinDirection>:
+	{
+		LOC_enumState = DIO_NOK;
+	}
+
+	return LOC_enumState ;
+}
+ 4e0:	84 30       	cpi	r24, 0x04	; 4
+ 4e2:	08 f0       	brcs	.+2      	; 0x4e6 <DIO_enumSetPinDirection+0x6>
+ 4e4:	7b c0       	rjmp	.+246    	; 0x5dc <DIO_enumSetPinDirection+0xfc>
+ 4e6:	68 30       	cpi	r22, 0x08	; 8
+ 4e8:	08 f0       	brcs	.+2      	; 0x4ec <DIO_enumSetPinDirection+0xc>
+ 4ea:	7a c0       	rjmp	.+244    	; 0x5e0 <DIO_enumSetPinDirection+0x100>
+ 4ec:	41 30       	cpi	r20, 0x01	; 1
+ 4ee:	c1 f5       	brne	.+112    	; 0x560 <DIO_enumSetPinDirection+0x80>
+ 4f0:	81 30       	cpi	r24, 0x01	; 1
+ 4f2:	91 f0       	breq	.+36     	; 0x518 <DIO_enumSetPinDirection+0x38>
+ 4f4:	28 f0       	brcs	.+10     	; 0x500 <DIO_enumSetPinDirection+0x20>
+ 4f6:	82 30       	cpi	r24, 0x02	; 2
+ 4f8:	d9 f0       	breq	.+54     	; 0x530 <DIO_enumSetPinDirection+0x50>
+ 4fa:	83 30       	cpi	r24, 0x03	; 3
+ 4fc:	29 f1       	breq	.+74     	; 0x548 <DIO_enumSetPinDirection+0x68>
+ 4fe:	72 c0       	rjmp	.+228    	; 0x5e4 <DIO_enumSetPinDirection+0x104>
+ 500:	2a b3       	in	r18, 0x1a	; 26
+ 502:	81 e0       	ldi	r24, 0x01	; 1
+ 504:	90 e0       	ldi	r25, 0x00	; 0
+ 506:	02 c0       	rjmp	.+4      	; 0x50c <DIO_enumSetPinDirection+0x2c>
+ 508:	88 0f       	add	r24, r24
+ 50a:	99 1f       	adc	r25, r25
+ 50c:	6a 95       	dec	r22
+ 50e:	e2 f7       	brpl	.-8      	; 0x508 <DIO_enumSetPinDirection+0x28>
+ 510:	82 2b       	or	r24, r18
+ 512:	8a bb       	out	0x1a, r24	; 26
+ 514:	81 e0       	ldi	r24, 0x01	; 1
+ 516:	08 95       	ret
+ 518:	27 b3       	in	r18, 0x17	; 23
+ 51a:	81 e0       	ldi	r24, 0x01	; 1
+ 51c:	90 e0       	ldi	r25, 0x00	; 0
+ 51e:	02 c0       	rjmp	.+4      	; 0x524 <DIO_enumSetPinDirection+0x44>
+ 520:	88 0f       	add	r24, r24
+ 522:	99 1f       	adc	r25, r25
+ 524:	6a 95       	dec	r22
+ 526:	e2 f7       	brpl	.-8      	; 0x520 <DIO_enumSetPinDirection+0x40>
+ 528:	82 2b       	or	r24, r18
+ 52a:	87 bb       	out	0x17, r24	; 23
+ 52c:	81 e0       	ldi	r24, 0x01	; 1
+ 52e:	08 95       	ret
+ 530:	24 b3       	in	r18, 0x14	; 20
+ 532:	81 e0       	ldi	r24, 0x01	; 1
+ 534:	90 e0       	ldi	r25, 0x00	; 0
+ 536:	02 c0       	rjmp	.+4      	; 0x53c <DIO_enumSetPinDirection+0x5c>
+ 538:	88 0f       	add	r24, r24
+ 53a:	99 1f       	adc	r25, r25
+ 53c:	6a 95       	dec	r22
+ 53e:	e2 f7       	brpl	.-8      	; 0x538 <DIO_enumSetPinDirection+0x58>
+ 540:	82 2b       	or	r24, r18
+ 542:	84 bb       	out	0x14, r24	; 20
+ 544:	81 e0       	ldi	r24, 0x01	; 1
+ 546:	08 95       	ret
+ 548:	21 b3       	in	r18, 0x11	; 17
+ 54a:	81 e0       	ldi	r24, 0x01	; 1
+ 54c:	90 e0       	ldi	r25, 0x00	; 0
+ 54e:	02 c0       	rjmp	.+4      	; 0x554 <DIO_enumSetPinDirection+0x74>
+ 550:	88 0f       	add	r24, r24
+ 552:	99 1f       	adc	r25, r25
+ 554:	6a 95       	dec	r22
+ 556:	e2 f7       	brpl	.-8      	; 0x550 <DIO_enumSetPinDirection+0x70>
+ 558:	82 2b       	or	r24, r18
+ 55a:	81 bb       	out	0x11, r24	; 17
+ 55c:	81 e0       	ldi	r24, 0x01	; 1
+ 55e:	08 95       	ret
+ 560:	41 11       	cpse	r20, r1
+ 562:	42 c0       	rjmp	.+132    	; 0x5e8 <DIO_enumSetPinDirection+0x108>
+ 564:	81 30       	cpi	r24, 0x01	; 1
+ 566:	99 f0       	breq	.+38     	; 0x58e <DIO_enumSetPinDirection+0xae>
+ 568:	28 f0       	brcs	.+10     	; 0x574 <DIO_enumSetPinDirection+0x94>
+ 56a:	82 30       	cpi	r24, 0x02	; 2
+ 56c:	e9 f0       	breq	.+58     	; 0x5a8 <DIO_enumSetPinDirection+0xc8>
+ 56e:	83 30       	cpi	r24, 0x03	; 3
+ 570:	41 f1       	breq	.+80     	; 0x5c2 <DIO_enumSetPinDirection+0xe2>
+ 572:	3c c0       	rjmp	.+120    	; 0x5ec <DIO_enumSetPinDirection+0x10c>
+ 574:	2a b3       	in	r18, 0x1a	; 26
+ 576:	81 e0       	ldi	r24, 0x01	; 1
+ 578:	90 e0       	ldi	r25, 0x00	; 0
+ 57a:	02 c0       	rjmp	.+4      	; 0x580 <DIO_enumSetPinDirection+0xa0>
+ 57c:	88 0f       	add	r24, r24
+ 57e:	99 1f       	adc	r25, r25
+ 580:	6a 95       	dec	r22
+ 582:	e2 f7       	brpl	.-8      	; 0x57c <DIO_enumSetPinDirection+0x9c>
+ 584:	80 95       	com	r24
+ 586:	82 23       	and	r24, r18
+ 588:	8a bb       	out	0x1a, r24	; 26
+ 58a:	81 e0       	ldi	r24, 0x01	; 1
+ 58c:	08 95       	ret
+ 58e:	27 b3       	in	r18, 0x17	; 23
+ 590:	81 e0       	ldi	r24, 0x01	; 1
+ 592:	90 e0       	ldi	r25, 0x00	; 0
+ 594:	02 c0       	rjmp	.+4      	; 0x59a <DIO_enumSetPinDirection+0xba>
+ 596:	88 0f       	add	r24, r24
+ 598:	99 1f       	adc	r25, r25
+ 59a:	6a 95       	dec	r22
+ 59c:	e2 f7       	brpl	.-8      	; 0x596 <DIO_enumSetPinDirection+0xb6>
+ 59e:	80 95       	com	r24
+ 5a0:	82 23       	and	r24, r18
+ 5a2:	87 bb       	out	0x17, r24	; 23
+ 5a4:	81 e0       	ldi	r24, 0x01	; 1
+ 5a6:	08 95       	ret
+ 5a8:	24 b3       	in	r18, 0x14	; 20
+ 5aa:	81 e0       	ldi	r24, 0x01	; 1
+ 5ac:	90 e0       	ldi	r25, 0x00	; 0
+ 5ae:	02 c0       	rjmp	.+4      	; 0x5b4 <DIO_enumSetPinDirection+0xd4>
+ 5b0:	88 0f       	add	r24, r24
+ 5b2:	99 1f       	adc	r25, r25
+ 5b4:	6a 95       	dec	r22
+ 5b6:	e2 f7       	brpl	.-8      	; 0x5b0 <DIO_enumSetPinDirection+0xd0>
+ 5b8:	80 95       	com	r24
+ 5ba:	82 23       	and	r24, r18
+ 5bc:	84 bb       	out	0x14, r24	; 20
+ 5be:	81 e0       	ldi	r24, 0x01	; 1
+ 5c0:	08 95       	ret
+ 5c2:	21 b3       	in	r18, 0x11	; 17
+ 5c4:	81 e0       	ldi	r24, 0x01	; 1
+ 5c6:	90 e0       	ldi	r25, 0x00	; 0
+ 5c8:	02 c0       	rjmp	.+4      	; 0x5ce <DIO_enumSetPinDirection+0xee>
+ 5ca:	88 0f       	add	r24, r24
+ 5cc:	99 1f       	adc	r25, r25
+ 5ce:	6a 95       	dec	r22
+ 5d0:	e2 f7       	brpl	.-8      	; 0x5ca <DIO_enumSetPinDirection+0xea>
+ 5d2:	80 95       	com	r24
+ 5d4:	82 23       	and	r24, r18
+ 5d6:	81 bb       	out	0x11, r24	; 17
+ 5d8:	81 e0       	ldi	r24, 0x01	; 1
+ 5da:	08 95       	ret
+ 5dc:	80 e0       	ldi	r24, 0x00	; 0
+ 5de:	08 95       	ret
+ 5e0:	80 e0       	ldi	r24, 0x00	; 0
+ 5e2:	08 95       	ret
+ 5e4:	81 e0       	ldi	r24, 0x01	; 1
+ 5e6:	08 95       	ret
+ 5e8:	80 e0       	ldi	r24, 0x00	; 0
+ 5ea:	08 95       	ret
+ 5ec:	81 e0       	ldi	r24, 0x01	; 1
+ 5ee:	08 95       	ret
+
+000005f0 <DIO_enumSetPinValue>:
+ 5f0:	84 30       	cpi	r24, 0x04	; 4
+ 5f2:	08 f0       	brcs	.+2      	; 0x5f6 <DIO_enumSetPinValue+0x6>
+ 5f4:	7b c0       	rjmp	.+246    	; 0x6ec <DIO_enumSetPinValue+0xfc>
+ 5f6:	68 30       	cpi	r22, 0x08	; 8
+ 5f8:	08 f0       	brcs	.+2      	; 0x5fc <DIO_enumSetPinValue+0xc>
+ 5fa:	7a c0       	rjmp	.+244    	; 0x6f0 <DIO_enumSetPinValue+0x100>
+ 5fc:	41 30       	cpi	r20, 0x01	; 1
+ 5fe:	c1 f5       	brne	.+112    	; 0x670 <DIO_enumSetPinValue+0x80>
+ 600:	81 30       	cpi	r24, 0x01	; 1
+ 602:	91 f0       	breq	.+36     	; 0x628 <DIO_enumSetPinValue+0x38>
+ 604:	28 f0       	brcs	.+10     	; 0x610 <DIO_enumSetPinValue+0x20>
+ 606:	82 30       	cpi	r24, 0x02	; 2
+ 608:	d9 f0       	breq	.+54     	; 0x640 <DIO_enumSetPinValue+0x50>
+ 60a:	83 30       	cpi	r24, 0x03	; 3
+ 60c:	29 f1       	breq	.+74     	; 0x658 <DIO_enumSetPinValue+0x68>
+ 60e:	72 c0       	rjmp	.+228    	; 0x6f4 <DIO_enumSetPinValue+0x104>
+ 610:	2b b3       	in	r18, 0x1b	; 27
+ 612:	81 e0       	ldi	r24, 0x01	; 1
+ 614:	90 e0       	ldi	r25, 0x00	; 0
+ 616:	02 c0       	rjmp	.+4      	; 0x61c <DIO_enumSetPinValue+0x2c>
+ 618:	88 0f       	add	r24, r24
+ 61a:	99 1f       	adc	r25, r25
+ 61c:	6a 95       	dec	r22
+ 61e:	e2 f7       	brpl	.-8      	; 0x618 <DIO_enumSetPinValue+0x28>
+ 620:	82 2b       	or	r24, r18
+ 622:	8b bb       	out	0x1b, r24	; 27
+ 624:	81 e0       	ldi	r24, 0x01	; 1
+ 626:	08 95       	ret
+ 628:	28 b3       	in	r18, 0x18	; 24
+ 62a:	81 e0       	ldi	r24, 0x01	; 1
+ 62c:	90 e0       	ldi	r25, 0x00	; 0
+ 62e:	02 c0       	rjmp	.+4      	; 0x634 <DIO_enumSetPinValue+0x44>
+ 630:	88 0f       	add	r24, r24
+ 632:	99 1f       	adc	r25, r25
+ 634:	6a 95       	dec	r22
+ 636:	e2 f7       	brpl	.-8      	; 0x630 <DIO_enumSetPinValue+0x40>
+ 638:	82 2b       	or	r24, r18
+ 63a:	88 bb       	out	0x18, r24	; 24
+ 63c:	81 e0       	ldi	r24, 0x01	; 1
+ 63e:	08 95       	ret
+ 640:	25 b3       	in	r18, 0x15	; 21
+ 642:	81 e0       	ldi	r24, 0x01	; 1
+ 644:	90 e0       	ldi	r25, 0x00	; 0
+ 646:	02 c0       	rjmp	.+4      	; 0x64c <DIO_enumSetPinValue+0x5c>
+ 648:	88 0f       	add	r24, r24
+ 64a:	99 1f       	adc	r25, r25
+ 64c:	6a 95       	dec	r22
+ 64e:	e2 f7       	brpl	.-8      	; 0x648 <DIO_enumSetPinValue+0x58>
+ 650:	82 2b       	or	r24, r18
+ 652:	85 bb       	out	0x15, r24	; 21
+ 654:	81 e0       	ldi	r24, 0x01	; 1
+ 656:	08 95       	ret
+ 658:	22 b3       	in	r18, 0x12	; 18
+ 65a:	81 e0       	ldi	r24, 0x01	; 1
+ 65c:	90 e0       	ldi	r25, 0x00	; 0
+ 65e:	02 c0       	rjmp	.+4      	; 0x664 <DIO_enumSetPinValue+0x74>
+ 660:	88 0f       	add	r24, r24
+ 662:	99 1f       	adc	r25, r25
+ 664:	6a 95       	dec	r22
+ 666:	e2 f7       	brpl	.-8      	; 0x660 <DIO_enumSetPinValue+0x70>
+ 668:	82 2b       	or	r24, r18
+ 66a:	82 bb       	out	0x12, r24	; 18
+ 66c:	81 e0       	ldi	r24, 0x01	; 1
+ 66e:	08 95       	ret
+ 670:	41 11       	cpse	r20, r1
+ 672:	42 c0       	rjmp	.+132    	; 0x6f8 <DIO_enumSetPinValue+0x108>
+ 674:	81 30       	cpi	r24, 0x01	; 1
+ 676:	99 f0       	breq	.+38     	; 0x69e <DIO_enumSetPinValue+0xae>
+ 678:	28 f0       	brcs	.+10     	; 0x684 <DIO_enumSetPinValue+0x94>
+ 67a:	82 30       	cpi	r24, 0x02	; 2
+ 67c:	e9 f0       	breq	.+58     	; 0x6b8 <DIO_enumSetPinValue+0xc8>
+ 67e:	83 30       	cpi	r24, 0x03	; 3
+ 680:	41 f1       	breq	.+80     	; 0x6d2 <DIO_enumSetPinValue+0xe2>
+ 682:	3c c0       	rjmp	.+120    	; 0x6fc <DIO_enumSetPinValue+0x10c>
+ 684:	2b b3       	in	r18, 0x1b	; 27
+ 686:	81 e0       	ldi	r24, 0x01	; 1
+ 688:	90 e0       	ldi	r25, 0x00	; 0
+ 68a:	02 c0       	rjmp	.+4      	; 0x690 <DIO_enumSetPinValue+0xa0>
+ 68c:	88 0f       	add	r24, r24
+ 68e:	99 1f       	adc	r25, r25
+ 690:	6a 95       	dec	r22
+ 692:	e2 f7       	brpl	.-8      	; 0x68c <DIO_enumSetPinValue+0x9c>
+ 694:	80 95       	com	r24
+ 696:	82 23       	and	r24, r18
+ 698:	8b bb       	out	0x1b, r24	; 27
+ 69a:	81 e0       	ldi	r24, 0x01	; 1
+ 69c:	08 95       	ret
+ 69e:	28 b3       	in	r18, 0x18	; 24
+ 6a0:	81 e0       	ldi	r24, 0x01	; 1
+ 6a2:	90 e0       	ldi	r25, 0x00	; 0
+ 6a4:	02 c0       	rjmp	.+4      	; 0x6aa <DIO_enumSetPinValue+0xba>
+ 6a6:	88 0f       	add	r24, r24
+ 6a8:	99 1f       	adc	r25, r25
+ 6aa:	6a 95       	dec	r22
+ 6ac:	e2 f7       	brpl	.-8      	; 0x6a6 <DIO_enumSetPinValue+0xb6>
+ 6ae:	80 95       	com	r24
+ 6b0:	82 23       	and	r24, r18
+ 6b2:	88 bb       	out	0x18, r24	; 24
+ 6b4:	81 e0       	ldi	r24, 0x01	; 1
+ 6b6:	08 95       	ret
+ 6b8:	25 b3       	in	r18, 0x15	; 21
+ 6ba:	81 e0       	ldi	r24, 0x01	; 1
+ 6bc:	90 e0       	ldi	r25, 0x00	; 0
+ 6be:	02 c0       	rjmp	.+4      	; 0x6c4 <DIO_enumSetPinValue+0xd4>
+ 6c0:	88 0f       	add	r24, r24
+ 6c2:	99 1f       	adc	r25, r25
+ 6c4:	6a 95       	dec	r22
+ 6c6:	e2 f7       	brpl	.-8      	; 0x6c0 <DIO_enumSetPinValue+0xd0>
+ 6c8:	80 95       	com	r24
+ 6ca:	82 23       	and	r24, r18
+ 6cc:	85 bb       	out	0x15, r24	; 21
+ 6ce:	81 e0       	ldi	r24, 0x01	; 1
+ 6d0:	08 95       	ret
+ 6d2:	22 b3       	in	r18, 0x12	; 18
+ 6d4:	81 e0       	ldi	r24, 0x01	; 1
+ 6d6:	90 e0       	ldi	r25, 0x00	; 0
+ 6d8:	02 c0       	rjmp	.+4      	; 0x6de <DIO_enumSetPinValue+0xee>
+ 6da:	88 0f       	add	r24, r24
+ 6dc:	99 1f       	adc	r25, r25
+ 6de:	6a 95       	dec	r22
+ 6e0:	e2 f7       	brpl	.-8      	; 0x6da <DIO_enumSetPinValue+0xea>
+ 6e2:	80 95       	com	r24
+ 6e4:	82 23       	and	r24, r18
+ 6e6:	82 bb       	out	0x12, r24	; 18
+ 6e8:	81 e0       	ldi	r24, 0x01	; 1
+ 6ea:	08 95       	ret
+ 6ec:	80 e0       	ldi	r24, 0x00	; 0
+ 6ee:	08 95       	ret
+ 6f0:	80 e0       	ldi	r24, 0x00	; 0
+ 6f2:	08 95       	ret
+ 6f4:	81 e0       	ldi	r24, 0x01	; 1
+ 6f6:	08 95       	ret
+ 6f8:	80 e0       	ldi	r24, 0x00	; 0
+ 6fa:	08 95       	ret
+ 6fc:	81 e0       	ldi	r24, 0x01	; 1
+ 6fe:	08 95       	ret
+
+00000700 <DIO_voidWriteHighNibbles>:
+DIO_ErrorStatus DIO_voidWriteHighNibbles(u8 Copy_u8PORT,u8 Copy_u8value)
+{
+
+	DIO_ErrorStatus LOC_enumState = DIO_OK ;
+
+	if ( (Copy_u8PORT <= DIO_PORTD))
+ 700:	84 30       	cpi	r24, 0x04	; 4
+ 702:	50 f5       	brcc	.+84     	; 0x758 <DIO_voidWriteHighNibbles+0x58>
+	{
+		Copy_u8value = (Copy_u8value<<4) ;
+ 704:	62 95       	swap	r22
+ 706:	60 7f       	andi	r22, 0xF0	; 240
+		switch(Copy_u8PORT)
+ 708:	81 30       	cpi	r24, 0x01	; 1
+ 70a:	71 f0       	breq	.+28     	; 0x728 <DIO_voidWriteHighNibbles+0x28>
+ 70c:	28 f0       	brcs	.+10     	; 0x718 <DIO_voidWriteHighNibbles+0x18>
+ 70e:	82 30       	cpi	r24, 0x02	; 2
+ 710:	99 f0       	breq	.+38     	; 0x738 <DIO_voidWriteHighNibbles+0x38>
+ 712:	83 30       	cpi	r24, 0x03	; 3
+ 714:	c9 f0       	breq	.+50     	; 0x748 <DIO_voidWriteHighNibbles+0x48>
+ 716:	22 c0       	rjmp	.+68     	; 0x75c <DIO_voidWriteHighNibbles+0x5c>
+		{
+		case DIO_PORTA :
+			PORTA_Register&=0x0f;                   // make sure the high bits = 0000
+ 718:	8b b3       	in	r24, 0x1b	; 27
+ 71a:	8f 70       	andi	r24, 0x0F	; 15
+ 71c:	8b bb       	out	0x1b, r24	; 27
+			PORTA_Register|=Copy_u8value;			//Set only the high nibble of the port A by the given value
+ 71e:	8b b3       	in	r24, 0x1b	; 27
+ 720:	68 2b       	or	r22, r24
+ 722:	6b bb       	out	0x1b, r22	; 27
+ *
+ */
+DIO_ErrorStatus DIO_voidWriteHighNibbles(u8 Copy_u8PORT,u8 Copy_u8value)
+{
+
+	DIO_ErrorStatus LOC_enumState = DIO_OK ;
+ 724:	81 e0       	ldi	r24, 0x01	; 1
+		switch(Copy_u8PORT)
+		{
+		case DIO_PORTA :
+			PORTA_Register&=0x0f;                   // make sure the high bits = 0000
+			PORTA_Register|=Copy_u8value;			//Set only the high nibble of the port A by the given value
+			break ;
+ 726:	08 95       	ret
+		case DIO_PORTB:
+			PORTB_Register&=0x0f;                 //Set only the high nibble of the port B by the given value
+ 728:	88 b3       	in	r24, 0x18	; 24
+ 72a:	8f 70       	andi	r24, 0x0F	; 15
+ 72c:	88 bb       	out	0x18, r24	; 24
+			PORTB_Register|=Copy_u8value;
+ 72e:	88 b3       	in	r24, 0x18	; 24
+ 730:	68 2b       	or	r22, r24
+ 732:	68 bb       	out	0x18, r22	; 24
+ *
+ */
+DIO_ErrorStatus DIO_voidWriteHighNibbles(u8 Copy_u8PORT,u8 Copy_u8value)
+{
+
+	DIO_ErrorStatus LOC_enumState = DIO_OK ;
+ 734:	81 e0       	ldi	r24, 0x01	; 1
+			PORTA_Register|=Copy_u8value;			//Set only the high nibble of the port A by the given value
+			break ;
+		case DIO_PORTB:
+			PORTB_Register&=0x0f;                 //Set only the high nibble of the port B by the given value
+			PORTB_Register|=Copy_u8value;
+			break ;
+ 736:	08 95       	ret
+		case DIO_PORTC :
+			PORTC_Register&=0x0f;                 //Set only the high nibble of the port C by the given value
+ 738:	85 b3       	in	r24, 0x15	; 21
+ 73a:	8f 70       	andi	r24, 0x0F	; 15
+ 73c:	85 bb       	out	0x15, r24	; 21
+			PORTC_Register|=Copy_u8value;
+ 73e:	85 b3       	in	r24, 0x15	; 21
+ 740:	68 2b       	or	r22, r24
+ 742:	65 bb       	out	0x15, r22	; 21
+ *
+ */
+DIO_ErrorStatus DIO_voidWriteHighNibbles(u8 Copy_u8PORT,u8 Copy_u8value)
+{
+
+	DIO_ErrorStatus LOC_enumState = DIO_OK ;
+ 744:	81 e0       	ldi	r24, 0x01	; 1
+			PORTB_Register|=Copy_u8value;
+			break ;
+		case DIO_PORTC :
+			PORTC_Register&=0x0f;                 //Set only the high nibble of the port C by the given value
+			PORTC_Register|=Copy_u8value;
+			break ;
+ 746:	08 95       	ret
+		case DIO_PORTD:
+			PORTD_Register&=0x0f;                 //Set only the high nibble of the port D by the given value
+ 748:	82 b3       	in	r24, 0x12	; 18
+ 74a:	8f 70       	andi	r24, 0x0F	; 15
+ 74c:	82 bb       	out	0x12, r24	; 18
+			PORTD_Register|=Copy_u8value;
+ 74e:	82 b3       	in	r24, 0x12	; 18
+ 750:	68 2b       	or	r22, r24
+ 752:	62 bb       	out	0x12, r22	; 18
+ *
+ */
+DIO_ErrorStatus DIO_voidWriteHighNibbles(u8 Copy_u8PORT,u8 Copy_u8value)
+{
+
+	DIO_ErrorStatus LOC_enumState = DIO_OK ;
+ 754:	81 e0       	ldi	r24, 0x01	; 1
+			PORTC_Register|=Copy_u8value;
+			break ;
+		case DIO_PORTD:
+			PORTD_Register&=0x0f;                 //Set only the high nibble of the port D by the given value
+			PORTD_Register|=Copy_u8value;
+			break ;
+ 756:	08 95       	ret
+
+		}
+	}
+	else
+	{
+		LOC_enumState = DIO_NOK;
+ 758:	80 e0       	ldi	r24, 0x00	; 0
+ 75a:	08 95       	ret
+ *
+ */
+DIO_ErrorStatus DIO_voidWriteHighNibbles(u8 Copy_u8PORT,u8 Copy_u8value)
+{
+
+	DIO_ErrorStatus LOC_enumState = DIO_OK ;
+ 75c:	81 e0       	ldi	r24, 0x01	; 1
+		LOC_enumState = DIO_NOK;
+	}
+
+	return LOC_enumState ;
+
+}
+ 75e:	08 95       	ret
+
+00000760 <main>:
+    u8 Data = 0;
+	u8 Data_Rx = 0;
+	u8 C = 0;
+	//TWI_voidInitMaster(0b01010101);
+	//TWI_voidInitSlave(0b01010000);
+	CLCD_voidInit();
+ 760:	0e 94 db 01 	call	0x3b6	; 0x3b6 <CLCD_voidInit>
+	CLCD_voidClearScreen();
+ 764:	0e 94 d1 01 	call	0x3a2	; 0x3a2 <CLCD_voidClearScreen>
+	CLCD_voidSendString("EEPROM --> 24C04");
+ 768:	80 e6       	ldi	r24, 0x60	; 96
+ 76a:	90 e0       	ldi	r25, 0x00	; 0
+ 76c:	0e 94 9c 00 	call	0x138	; 0x138 <CLCD_voidSendString>
+ 770:	2f ef       	ldi	r18, 0xFF	; 255
+ 772:	89 e6       	ldi	r24, 0x69	; 105
+ 774:	98 e1       	ldi	r25, 0x18	; 24
+ 776:	21 50       	subi	r18, 0x01	; 1
+ 778:	80 40       	sbci	r24, 0x00	; 0
+ 77a:	90 40       	sbci	r25, 0x00	; 0
+ 77c:	e1 f7       	brne	.-8      	; 0x776 <main+0x16>
+ 77e:	00 c0       	rjmp	.+0      	; 0x780 <main+0x20>
+ 780:	00 00       	nop
+	_delay_ms(1000);
+	CLCD_voidClearScreen();
+ 782:	0e 94 d1 01 	call	0x3a2	; 0x3a2 <CLCD_voidClearScreen>
+	CLCD_voidSendString("Data : ");
+ 786:	81 e7       	ldi	r24, 0x71	; 113
+ 788:	90 e0       	ldi	r25, 0x00	; 0
+ 78a:	0e 94 9c 00 	call	0x138	; 0x138 <CLCD_voidSendString>
+	
+	CLCD_voidSetPosition(CLCD_ROW_2 , CLCD_COL_1);
+ 78e:	61 e0       	ldi	r22, 0x01	; 1
+ 790:	82 e0       	ldi	r24, 0x02	; 2
+ 792:	0e 94 b2 01 	call	0x364	; 0x364 <CLCD_voidSetPosition>
+	CLCD_voidSendString("Data_RX : ");
+ 796:	89 e7       	ldi	r24, 0x79	; 121
+ 798:	90 e0       	ldi	r25, 0x00	; 0
+ 79a:	0e 94 9c 00 	call	0x138	; 0x138 <CLCD_voidSendString>
+
+
+int main(void)
+{
+    u8 Data = 0;
+	u8 Data_Rx = 0;
+ 79e:	c0 e0       	ldi	r28, 0x00	; 0
+#include "GPIO_INTERFACE.h"
+
+
+int main(void)
+{
+    u8 Data = 0;
+ 7a0:	10 e0       	ldi	r17, 0x00	; 0
+			CLCD_voidSendNumber(Data);
+
+		}
+		
+		
+		for (Data_Rx ; Data_Rx <= 0 ; Data_Rx++)
+ 7a2:	d1 e0       	ldi	r29, 0x01	; 1
+ 7a4:	1d c0       	rjmp	.+58     	; 0x7e0 <main+0x80>
+ 7a6:	2f ef       	ldi	r18, 0xFF	; 255
+ 7a8:	84 e3       	ldi	r24, 0x34	; 52
+ 7aa:	9c e0       	ldi	r25, 0x0C	; 12
+ 7ac:	21 50       	subi	r18, 0x01	; 1
+ 7ae:	80 40       	sbci	r24, 0x00	; 0
+ 7b0:	90 40       	sbci	r25, 0x00	; 0
+ 7b2:	e1 f7       	brne	.-8      	; 0x7ac <main+0x4c>
+ 7b4:	00 c0       	rjmp	.+0      	; 0x7b6 <main+0x56>
+ 7b6:	00 00       	nop
+    {
+		
+		for (Data ; Data <= 9 ; Data++)
+		{
+			_delay_ms(500);
+			EEPROM_voidSendDataByte(0b01010000 , Data);
+ 7b8:	61 2f       	mov	r22, r17
+ 7ba:	80 e5       	ldi	r24, 0x50	; 80
+ 7bc:	90 e0       	ldi	r25, 0x00	; 0
+ 7be:	0e 94 2e 02 	call	0x45c	; 0x45c <EEPROM_voidSendDataByte>
+			CLCD_voidSetPosition(CLCD_ROW_1 , CLCD_COL_8);
+ 7c2:	68 e0       	ldi	r22, 0x08	; 8
+ 7c4:	8d 2f       	mov	r24, r29
+ 7c6:	0e 94 b2 01 	call	0x364	; 0x364 <CLCD_voidSetPosition>
+			CLCD_voidSendNumber(Data);
+ 7ca:	21 2f       	mov	r18, r17
+ 7cc:	30 e0       	ldi	r19, 0x00	; 0
+ 7ce:	40 e0       	ldi	r20, 0x00	; 0
+ 7d0:	50 e0       	ldi	r21, 0x00	; 0
+ 7d2:	60 e0       	ldi	r22, 0x00	; 0
+ 7d4:	70 e0       	ldi	r23, 0x00	; 0
+ 7d6:	80 e0       	ldi	r24, 0x00	; 0
+ 7d8:	90 e0       	ldi	r25, 0x00	; 0
+ 7da:	0e 94 b2 00 	call	0x164	; 0x164 <CLCD_voidSendNumber>
+	CLCD_voidSetPosition(CLCD_ROW_2 , CLCD_COL_1);
+	CLCD_voidSendString("Data_RX : ");
+    while (1) 
+    {
+		
+		for (Data ; Data <= 9 ; Data++)
+ 7de:	1f 5f       	subi	r17, 0xFF	; 255
+ 7e0:	1a 30       	cpi	r17, 0x0A	; 10
+ 7e2:	08 f3       	brcs	.-62     	; 0x7a6 <main+0x46>
+			CLCD_voidSendNumber(Data);
+
+		}
+		
+		
+		for (Data_Rx ; Data_Rx <= 0 ; Data_Rx++)
+ 7e4:	c1 11       	cpse	r28, r1
+ 7e6:	fc cf       	rjmp	.-8      	; 0x7e0 <main+0x80>
+ 7e8:	2f ef       	ldi	r18, 0xFF	; 255
+ 7ea:	84 e3       	ldi	r24, 0x34	; 52
+ 7ec:	9c e0       	ldi	r25, 0x0C	; 12
+ 7ee:	21 50       	subi	r18, 0x01	; 1
+ 7f0:	80 40       	sbci	r24, 0x00	; 0
+ 7f2:	90 40       	sbci	r25, 0x00	; 0
+ 7f4:	e1 f7       	brne	.-8      	; 0x7ee <main+0x8e>
+ 7f6:	00 c0       	rjmp	.+0      	; 0x7f8 <main+0x98>
+ 7f8:	00 00       	nop
+		{
+			_delay_ms(500);
+			
+			C = EEPROM_u8ReadDataByte(0b01010000);
+ 7fa:	80 e5       	ldi	r24, 0x50	; 80
+ 7fc:	90 e0       	ldi	r25, 0x00	; 0
+ 7fe:	0e 94 4c 02 	call	0x498	; 0x498 <EEPROM_u8ReadDataByte>
+ 802:	c8 2f       	mov	r28, r24
+			CLCD_voidSetPosition(CLCD_ROW_2 , CLCD_COL_11);
+ 804:	6b e0       	ldi	r22, 0x0B	; 11
+ 806:	82 e0       	ldi	r24, 0x02	; 2
+ 808:	0e 94 b2 01 	call	0x364	; 0x364 <CLCD_voidSetPosition>
+			CLCD_voidSendNumber(C);
+ 80c:	2c 2f       	mov	r18, r28
+ 80e:	30 e0       	ldi	r19, 0x00	; 0
+ 810:	40 e0       	ldi	r20, 0x00	; 0
+ 812:	50 e0       	ldi	r21, 0x00	; 0
+ 814:	60 e0       	ldi	r22, 0x00	; 0
+ 816:	70 e0       	ldi	r23, 0x00	; 0
+ 818:	80 e0       	ldi	r24, 0x00	; 0
+ 81a:	90 e0       	ldi	r25, 0x00	; 0
+ 81c:	0e 94 b2 00 	call	0x164	; 0x164 <CLCD_voidSendNumber>
+			CLCD_voidSendNumber(Data);
+
+		}
+		
+		
+		for (Data_Rx ; Data_Rx <= 0 ; Data_Rx++)
+ 820:	cd 2f       	mov	r28, r29
+ 822:	de cf       	rjmp	.-68     	; 0x7e0 <main+0x80>
+
+00000824 <TWI_SendStartCondition>:
+		/*Read the received data*/
+		*Copy_pu8DataByte = TWDR;
+	}
+
+	return Local_Error;
+}
+ 824:	86 b7       	in	r24, 0x36	; 54
+ 826:	80 62       	ori	r24, 0x20	; 32
+ 828:	86 bf       	out	0x36, r24	; 54
+ 82a:	86 b7       	in	r24, 0x36	; 54
+ 82c:	80 68       	ori	r24, 0x80	; 128
+ 82e:	86 bf       	out	0x36, r24	; 54
+ 830:	06 b6       	in	r0, 0x36	; 54
+ 832:	07 fe       	sbrs	r0, 7
+ 834:	fd cf       	rjmp	.-6      	; 0x830 <TWI_SendStartCondition+0xc>
+ 836:	91 b1       	in	r25, 0x01	; 1
+ 838:	98 7f       	andi	r25, 0xF8	; 248
+ 83a:	81 e0       	ldi	r24, 0x01	; 1
+ 83c:	98 30       	cpi	r25, 0x08	; 8
+ 83e:	09 f4       	brne	.+2      	; 0x842 <TWI_SendStartCondition+0x1e>
+ 840:	80 e0       	ldi	r24, 0x00	; 0
+ 842:	08 95       	ret
+
+00000844 <TWI_SendRepeatedStart>:
+ 844:	86 b7       	in	r24, 0x36	; 54
+ 846:	80 62       	ori	r24, 0x20	; 32
+ 848:	86 bf       	out	0x36, r24	; 54
+ 84a:	86 b7       	in	r24, 0x36	; 54
+ 84c:	80 68       	ori	r24, 0x80	; 128
+ 84e:	86 bf       	out	0x36, r24	; 54
+ 850:	06 b6       	in	r0, 0x36	; 54
+ 852:	07 fe       	sbrs	r0, 7
+ 854:	fd cf       	rjmp	.-6      	; 0x850 <TWI_SendRepeatedStart+0xc>
+ 856:	81 b1       	in	r24, 0x01	; 1
+ 858:	88 7f       	andi	r24, 0xF8	; 248
+ 85a:	80 31       	cpi	r24, 0x10	; 16
+ 85c:	11 f0       	breq	.+4      	; 0x862 <__stack+0x3>
+ 85e:	82 e0       	ldi	r24, 0x02	; 2
+ 860:	08 95       	ret
+ 862:	80 e0       	ldi	r24, 0x00	; 0
+ 864:	08 95       	ret
+
+00000866 <TWI_SendSlaveAddressWithWrite>:
+ 866:	88 0f       	add	r24, r24
+ 868:	83 b9       	out	0x03, r24	; 3
+ 86a:	18 98       	cbi	0x03, 0	; 3
+ 86c:	86 b7       	in	r24, 0x36	; 54
+ 86e:	8f 7d       	andi	r24, 0xDF	; 223
+ 870:	86 bf       	out	0x36, r24	; 54
+ 872:	86 b7       	in	r24, 0x36	; 54
+ 874:	80 68       	ori	r24, 0x80	; 128
+ 876:	86 bf       	out	0x36, r24	; 54
+ 878:	06 b6       	in	r0, 0x36	; 54
+ 87a:	07 fe       	sbrs	r0, 7
+ 87c:	fd cf       	rjmp	.-6      	; 0x878 <TWI_SendSlaveAddressWithWrite+0x12>
+ 87e:	81 b1       	in	r24, 0x01	; 1
+ 880:	88 7f       	andi	r24, 0xF8	; 248
+ 882:	88 31       	cpi	r24, 0x18	; 24
+ 884:	11 f0       	breq	.+4      	; 0x88a <TWI_SendSlaveAddressWithWrite+0x24>
+ 886:	83 e0       	ldi	r24, 0x03	; 3
+ 888:	08 95       	ret
+ 88a:	80 e0       	ldi	r24, 0x00	; 0
+ 88c:	08 95       	ret
+
+0000088e <TWI_SendSlaveAddressWithRead>:
+ 88e:	88 0f       	add	r24, r24
+ 890:	83 b9       	out	0x03, r24	; 3
+ 892:	18 9a       	sbi	0x03, 0	; 3
+ 894:	86 b7       	in	r24, 0x36	; 54
+ 896:	8f 7d       	andi	r24, 0xDF	; 223
+ 898:	86 bf       	out	0x36, r24	; 54
+ 89a:	86 b7       	in	r24, 0x36	; 54
+ 89c:	80 68       	ori	r24, 0x80	; 128
+ 89e:	86 bf       	out	0x36, r24	; 54
+ 8a0:	06 b6       	in	r0, 0x36	; 54
+ 8a2:	07 fe       	sbrs	r0, 7
+ 8a4:	fd cf       	rjmp	.-6      	; 0x8a0 <TWI_SendSlaveAddressWithRead+0x12>
+ 8a6:	81 b1       	in	r24, 0x01	; 1
+ 8a8:	88 7f       	andi	r24, 0xF8	; 248
+ 8aa:	80 34       	cpi	r24, 0x40	; 64
+ 8ac:	11 f0       	breq	.+4      	; 0x8b2 <TWI_SendSlaveAddressWithRead+0x24>
+ 8ae:	84 e0       	ldi	r24, 0x04	; 4
+ 8b0:	08 95       	ret
+ 8b2:	80 e0       	ldi	r24, 0x00	; 0
+ 8b4:	08 95       	ret
+
+000008b6 <TWI_MasterWriteDataByte>:
+ 8b6:	83 b9       	out	0x03, r24	; 3
+ 8b8:	86 b7       	in	r24, 0x36	; 54
+ 8ba:	80 68       	ori	r24, 0x80	; 128
+ 8bc:	86 bf       	out	0x36, r24	; 54
+ 8be:	06 b6       	in	r0, 0x36	; 54
+ 8c0:	07 fe       	sbrs	r0, 7
+ 8c2:	fd cf       	rjmp	.-6      	; 0x8be <TWI_MasterWriteDataByte+0x8>
+ 8c4:	81 b1       	in	r24, 0x01	; 1
+ 8c6:	88 7f       	andi	r24, 0xF8	; 248
+ 8c8:	88 32       	cpi	r24, 0x28	; 40
+ 8ca:	11 f0       	breq	.+4      	; 0x8d0 <TWI_MasterWriteDataByte+0x1a>
+ 8cc:	85 e0       	ldi	r24, 0x05	; 5
+ 8ce:	08 95       	ret
+ 8d0:	80 e0       	ldi	r24, 0x00	; 0
+ 8d2:	08 95       	ret
+
+000008d4 <TWI_MasterReadDataByte>:
+ 8d4:	fc 01       	movw	r30, r24
+ 8d6:	96 b7       	in	r25, 0x36	; 54
+ 8d8:	90 68       	ori	r25, 0x80	; 128
+ 8da:	96 bf       	out	0x36, r25	; 54
+ 8dc:	06 b6       	in	r0, 0x36	; 54
+ 8de:	07 fe       	sbrs	r0, 7
+ 8e0:	fd cf       	rjmp	.-6      	; 0x8dc <TWI_MasterReadDataByte+0x8>
+ 8e2:	91 b1       	in	r25, 0x01	; 1
+ 8e4:	98 7f       	andi	r25, 0xF8	; 248
+ 8e6:	90 35       	cpi	r25, 0x50	; 80
+ 8e8:	21 f4       	brne	.+8      	; 0x8f2 <TWI_MasterReadDataByte+0x1e>
+ 8ea:	83 b1       	in	r24, 0x03	; 3
+ 8ec:	80 83       	st	Z, r24
+ 8ee:	80 e0       	ldi	r24, 0x00	; 0
+ 8f0:	08 95       	ret
+ 8f2:	86 e0       	ldi	r24, 0x06	; 6
+ 8f4:	08 95       	ret
+
+000008f6 <TWI_SendStopCondition>:
+
+
+void TWI_SendStopCondition(void)
+{
+	/*Sent a stop condition on the bus*/
+	SET_BIT(TWCR,TWCR_TWSTO);
+ 8f6:	86 b7       	in	r24, 0x36	; 54
+ 8f8:	80 61       	ori	r24, 0x10	; 16
+ 8fa:	86 bf       	out	0x36, r24	; 54
+
+	/*Clear the interrupt flag to start the previous operation*/
+	SET_BIT(TWCR,TWCR_TWINT);
+ 8fc:	86 b7       	in	r24, 0x36	; 54
+ 8fe:	80 68       	ori	r24, 0x80	; 128
+ 900:	86 bf       	out	0x36, r24	; 54
+ 902:	08 95       	ret
+
+00000904 <__umoddi3>:
+ 904:	68 94       	set
+ 906:	01 c0       	rjmp	.+2      	; 0x90a <__udivdi3_umoddi3>
+
+00000908 <__udivdi3>:
+ 908:	e8 94       	clt
+
+0000090a <__udivdi3_umoddi3>:
+ 90a:	8f 92       	push	r8
+ 90c:	9f 92       	push	r9
+ 90e:	cf 93       	push	r28
+ 910:	df 93       	push	r29
+ 912:	0e 94 90 04 	call	0x920	; 0x920 <__udivmod64>
+ 916:	df 91       	pop	r29
+ 918:	cf 91       	pop	r28
+ 91a:	9f 90       	pop	r9
+ 91c:	8f 90       	pop	r8
+ 91e:	08 95       	ret
+
+00000920 <__udivmod64>:
+ 920:	88 24       	eor	r8, r8
+ 922:	99 24       	eor	r9, r9
+ 924:	f4 01       	movw	r30, r8
+ 926:	e4 01       	movw	r28, r8
+ 928:	b0 e4       	ldi	r27, 0x40	; 64
+ 92a:	9f 93       	push	r25
+ 92c:	aa 27       	eor	r26, r26
+ 92e:	9a 15       	cp	r25, r10
+ 930:	8b 04       	cpc	r8, r11
+ 932:	9c 04       	cpc	r9, r12
+ 934:	ed 05       	cpc	r30, r13
+ 936:	fe 05       	cpc	r31, r14
+ 938:	cf 05       	cpc	r28, r15
+ 93a:	d0 07       	cpc	r29, r16
+ 93c:	a1 07       	cpc	r26, r17
+ 93e:	98 f4       	brcc	.+38     	; 0x966 <__udivmod64+0x46>
+ 940:	ad 2f       	mov	r26, r29
+ 942:	dc 2f       	mov	r29, r28
+ 944:	cf 2f       	mov	r28, r31
+ 946:	fe 2f       	mov	r31, r30
+ 948:	e9 2d       	mov	r30, r9
+ 94a:	98 2c       	mov	r9, r8
+ 94c:	89 2e       	mov	r8, r25
+ 94e:	98 2f       	mov	r25, r24
+ 950:	87 2f       	mov	r24, r23
+ 952:	76 2f       	mov	r23, r22
+ 954:	65 2f       	mov	r22, r21
+ 956:	54 2f       	mov	r21, r20
+ 958:	43 2f       	mov	r20, r19
+ 95a:	32 2f       	mov	r19, r18
+ 95c:	22 27       	eor	r18, r18
+ 95e:	b8 50       	subi	r27, 0x08	; 8
+ 960:	31 f7       	brne	.-52     	; 0x92e <__udivmod64+0xe>
+ 962:	bf 91       	pop	r27
+ 964:	27 c0       	rjmp	.+78     	; 0x9b4 <__udivmod64+0x94>
+ 966:	1b 2e       	mov	r1, r27
+ 968:	bf 91       	pop	r27
+ 96a:	bb 27       	eor	r27, r27
+ 96c:	22 0f       	add	r18, r18
+ 96e:	33 1f       	adc	r19, r19
+ 970:	44 1f       	adc	r20, r20
+ 972:	55 1f       	adc	r21, r21
+ 974:	66 1f       	adc	r22, r22
+ 976:	77 1f       	adc	r23, r23
+ 978:	88 1f       	adc	r24, r24
+ 97a:	99 1f       	adc	r25, r25
+ 97c:	88 1c       	adc	r8, r8
+ 97e:	99 1c       	adc	r9, r9
+ 980:	ee 1f       	adc	r30, r30
+ 982:	ff 1f       	adc	r31, r31
+ 984:	cc 1f       	adc	r28, r28
+ 986:	dd 1f       	adc	r29, r29
+ 988:	aa 1f       	adc	r26, r26
+ 98a:	bb 1f       	adc	r27, r27
+ 98c:	8a 14       	cp	r8, r10
+ 98e:	9b 04       	cpc	r9, r11
+ 990:	ec 05       	cpc	r30, r12
+ 992:	fd 05       	cpc	r31, r13
+ 994:	ce 05       	cpc	r28, r14
+ 996:	df 05       	cpc	r29, r15
+ 998:	a0 07       	cpc	r26, r16
+ 99a:	b1 07       	cpc	r27, r17
+ 99c:	48 f0       	brcs	.+18     	; 0x9b0 <__udivmod64+0x90>
+ 99e:	8a 18       	sub	r8, r10
+ 9a0:	9b 08       	sbc	r9, r11
+ 9a2:	ec 09       	sbc	r30, r12
+ 9a4:	fd 09       	sbc	r31, r13
+ 9a6:	ce 09       	sbc	r28, r14
+ 9a8:	df 09       	sbc	r29, r15
+ 9aa:	a0 0b       	sbc	r26, r16
+ 9ac:	b1 0b       	sbc	r27, r17
+ 9ae:	21 60       	ori	r18, 0x01	; 1
+ 9b0:	1a 94       	dec	r1
+ 9b2:	e1 f6       	brne	.-72     	; 0x96c <__udivmod64+0x4c>
+ 9b4:	2e f4       	brtc	.+10     	; 0x9c0 <__udivmod64+0xa0>
+ 9b6:	94 01       	movw	r18, r8
+ 9b8:	af 01       	movw	r20, r30
+ 9ba:	be 01       	movw	r22, r28
+ 9bc:	cd 01       	movw	r24, r26
+ 9be:	00 0c       	add	r0, r0
+ 9c0:	08 95       	ret
+
+000009c2 <__ashldi3>:
+ 9c2:	0f 93       	push	r16
+ 9c4:	08 30       	cpi	r16, 0x08	; 8
+ 9c6:	90 f0       	brcs	.+36     	; 0x9ec <__ashldi3+0x2a>
+ 9c8:	98 2f       	mov	r25, r24
+ 9ca:	87 2f       	mov	r24, r23
+ 9cc:	76 2f       	mov	r23, r22
+ 9ce:	65 2f       	mov	r22, r21
+ 9d0:	54 2f       	mov	r21, r20
+ 9d2:	43 2f       	mov	r20, r19
+ 9d4:	32 2f       	mov	r19, r18
+ 9d6:	22 27       	eor	r18, r18
+ 9d8:	08 50       	subi	r16, 0x08	; 8
+ 9da:	f4 cf       	rjmp	.-24     	; 0x9c4 <__ashldi3+0x2>
+ 9dc:	22 0f       	add	r18, r18
+ 9de:	33 1f       	adc	r19, r19
+ 9e0:	44 1f       	adc	r20, r20
+ 9e2:	55 1f       	adc	r21, r21
+ 9e4:	66 1f       	adc	r22, r22
+ 9e6:	77 1f       	adc	r23, r23
+ 9e8:	88 1f       	adc	r24, r24
+ 9ea:	99 1f       	adc	r25, r25
+ 9ec:	0a 95       	dec	r16
+ 9ee:	b2 f7       	brpl	.-20     	; 0x9dc <__ashldi3+0x1a>
+ 9f0:	0f 91       	pop	r16
+ 9f2:	08 95       	ret
+
+000009f4 <__adddi3>:
+ 9f4:	2a 0d       	add	r18, r10
+ 9f6:	3b 1d       	adc	r19, r11
+ 9f8:	4c 1d       	adc	r20, r12
+ 9fa:	5d 1d       	adc	r21, r13
+ 9fc:	6e 1d       	adc	r22, r14
+ 9fe:	7f 1d       	adc	r23, r15
+ a00:	80 1f       	adc	r24, r16
+ a02:	91 1f       	adc	r25, r17
+ a04:	08 95       	ret
+
+00000a06 <__cmpdi2_s8>:
+ a06:	00 24       	eor	r0, r0
+ a08:	a7 fd       	sbrc	r26, 7
+ a0a:	00 94       	com	r0
+ a0c:	2a 17       	cp	r18, r26
+ a0e:	30 05       	cpc	r19, r0
+ a10:	40 05       	cpc	r20, r0
+ a12:	50 05       	cpc	r21, r0
+ a14:	60 05       	cpc	r22, r0
+ a16:	70 05       	cpc	r23, r0
+ a18:	80 05       	cpc	r24, r0
+ a1a:	90 05       	cpc	r25, r0
+ a1c:	08 95       	ret
+
+00000a1e <_exit>:
+ a1e:	f8 94       	cli
+
+00000a20 <__stop_program>:
+ a20:	ff cf       	rjmp	.-2      	; 0xa20 <__stop_program>

@@ -1,0 +1,15 @@
+SSD_PROGRAM.d SSD_PROGRAM.o: .././SSD_PROGRAM.c .././STD_TYPES.h \
+ .././BIT_MATH.h .././GPIO_INTERFACE.h .././SSD_INTERFACE.h \
+ .././SSD_PRIVATE.h .././SSD_CONFIG.h
+
+.././STD_TYPES.h:
+
+.././BIT_MATH.h:
+
+.././GPIO_INTERFACE.h:
+
+.././SSD_INTERFACE.h:
+
+.././SSD_PRIVATE.h:
+
+.././SSD_CONFIG.h:
